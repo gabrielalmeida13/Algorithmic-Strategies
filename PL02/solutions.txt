@@ -1,0 +1,72 @@
+Soluçoes
+
+1. 
+    a.
+        Caso Base:  1^2 = 1(1+1)(2*1+1)/6 <=> 1 = 1  Check
+
+        Hipotese Indutiva:  n = k -> 1^2 + 2^2 + ... + k^2 = k(k+1)(2k+1)/6
+
+        Passo Indutivo:     1^2 + 2^2 + ... + k^2 + (k+1)^2 = (k+1)(k+2)(2(k+1) + 1) / 6
+
+                            k(k+1)(2k+1)/6 + (k+1)^2 = (k+1)(k+2)(2(k+1) + 1) / 6
+
+                            (k+1)^2 = (k+1)(k+2)(2k+3) - k(k+1)(2k+1)  / 6
+
+                            (k+1)*(k+1) = (k+1)[ (k+2)(2k+3) - k(2k+1) ] / 6
+                            k+1 = (k+2)(2k+3) - k(2k+1) / 6
+                            k+1 = 2k^2 + 3k + 4k + 6 - 2k^2 - k / 6
+                            k+1 = 6k + 6 / 6
+                            k+1 = k+1   CHECK
+
+
+
+    b.
+
+Caso Base:  n = 7
+            7! > 3^7  => Check
+
+Hipotese Indutiva:  n = k -> 7 <= k < n
+                    k! > 3^k
+
+Pssso Indutivo:     n = k + 1
+                    (k+1)! > 3^(k+1)
+
+Resolver:
+
+    Temos a certeza que: (k+1)k! > (k+1)3^k
+
+    (k+1)k! > 3^(k+1) => (k+1)k! > (k+1)3^k
+    (k+1)3^k > 3^(k+1) => (k+1)3^k > 3*3^k
+    (k+1) > 3
+    7+1 > 3 => Check
+
+
+
+
+2.
+
+    Caso Base:
+        
+        n = 0 -> s = 1  0! = 1
+    
+    Hipotese Indutiva: n = k-1 -> s = (k - 1)!
+
+    Passo Indutivo: n = k -> s = k*F(k-1)
+                             s = k * (k-1)!
+                             s = k! -> Check
+
+
+3.
+
+    Caso Base:
+        
+        Para n = 1, o array esta forçosamente ordenado
+    
+    Hipotese Indutiva:
+
+        Para n = k, sendo k > 1, assumimos que o array esta ordenado.
+
+    Passo Indutivo:
+
+        Para n = k+1, verificar se esta ordenado segundo o algoritmo.
+

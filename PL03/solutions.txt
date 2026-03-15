@@ -1,0 +1,80 @@
+Function Coin1(A, i):
+
+Caso Base:  if A == 0
+Outro Caso Base: if A < 0 or i > n
+
+Recursividade: coin1(A-ci, i+1) e tambem coin1(A, i+1)
+
+Function Coin2(A, i):
+
+Caso Base:  if A = 0
+Outro Caso Base: if A < 0
+
+Iteraçao: for j = i + 1...n
+
+
+No caso de Coin1, a primeira chamada recursiva: Coin1(A, 1)
+No caso de Coin2, a primeira chamada recursiva: Coin2(A, 0)
+
+Um exemplo para construir a arvore de recursao (para o algoritmo Coin1):
+
+C1 = 3, C2 = 5, C3 = 7, A = 12
+
+(12, 1) |- (9,2) |- (4, 3) |- (-3, 4)
+        |        |         |
+        |        |         |- (4, 4)
+        |        |
+        |        |- (9, 3) |- (2, 4)
+        |                  |
+        |                  |- (9, 4)
+        |
+        |
+        |
+        |
+        |
+        |-  (12, 2) |- (7, 3) |- (0, 4) RETORNA TRUE AQUI
+                    
+
+
+Para o algoritmo Coin2:
+
+(12, 0) |-(9, 1) |- (4,2) |- (-3, 3)
+        |        |
+        |        |        
+        |        |
+        |        |- (2,3)
+        |
+        |
+        |
+        |
+        |
+        |
+        |
+        |-(7, 2) |- (0, 3)  RETORNA TRUE AQUI
+
+
+d) 
+
+Num cenario de contagem, podiamos mudar o algoritmo Coin1 para:
+
+function coin1(A, i):
+    if A = 0
+        return 1
+    if A < 0 or i > n
+        return 0
+    return coin1(A-ci, i+1)+coin1(A, i+1)
+
+Para coin2:
+
+function coin2(A, i)
+    if A = 0
+        return 1
+    if A < 0
+        return 0
+    d = 0
+    for j = i+1...n
+        d = coin2(A-cj, j) + d
+    return d
+
+e)
+

@@ -1,0 +1,95 @@
+Para a arvore:
+
+                7
+            3       8
+        8       1       1
+    2       7       4       4
+4       5       2       6       5
+
+Passamos para uma matriz:
+
+    1   2   3   4   5
+    -----------------
+1 | 7
+2 | 3   8
+3 | 8   1   1 
+4 | 2   7   4   4
+5 | 4   5   2   6   5
+
+
+SulProblem:  V(i, j) is the optimal value to reach (i,j)
+        If V(i, j) is optimal for (i, j) then
+            1. V(i, j) - P[i, j] = V(i-1, j) OR
+            2. V(i, j) - P[i, j] = V(i-1, j-1)
+
+1. Assumption: V(i, j) is optimal and the path visits (i-1, j)
+
+2. Negation: V(i, j) - P[i, j] < V(i-1, j)
+
+3. Consequence: V(i, j) < V(i-1, j) + P[i, j]
+           (optimal 1 = 30)    (Path until (i, f) = 32)
+
+4. Contradiction: V(i, j) is NOT optimal?!!
+
+Para calcular o valor optimal para cada no, pode-se fazer:
+
+V(i, j) = {
+    P[i, j] + max(V(i-1, j), V(i-1, j-1))
+    P[i, j], i = 1 AND j = 1 (RAIZ)
+}
+
+Function V(i, j):
+
+    if i = 0 or i < j:
+        return 0
+
+    if i = 1 and j = 1
+        return P[i, j]
+
+    else
+        return P[i, j] + max(V(i-1, j), V(i-1, j-1))
+
+
+Esta soluçao e EXTREMAMENTE redundante e demorada, temos de reduzir a redundancia
+
+Criamos uma nova matriz tal como a anterior, mas para guardar os valores de V(i, j)
+
+function V(i, j)
+    if i = 0 or i < j:
+        return 0
+    if i = 1 and j = 1
+        DP[i, j] = P[i, j]
+        return DP[i, j]
+    else:
+        d1 = DP[i-1, j]
+        d2 = DP[i-1, j-1]
+        if d1 = 0
+            d1 = V(i-1, j)
+        if d2 = 0
+            d2 = V(i-1, j-1)
+        return D[i, j] + max(d1, d2)
+
+
+
+Para a versao BOTTOM-UP:
+
+Vamos somando os valores para encontrar o melhor caminho:
+
+                7
+            10      15
+        18      16      16
+    20      25      20      20
+24      30      27      26      25
+
+Function Path()
+
+    for i = 1 to n
+        for j = 1 to i
+            if i = 1 and j = 1
+                DP[i, j] = P[i, j]
+
+            if i = 0 or i < j:
+                return 0
+            
+            else:
+                DP[i, j] = P[i, j] + max(P[i-1, j], P[i-1, j-1])
